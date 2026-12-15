@@ -102,6 +102,14 @@ function Navbar() {
         <a href="#projects" onClick={closeMenus}>PROJECTS</a>
         <a href="#skills" onClick={closeMenus}>SKILLS</a>
         <a href="#contact" onClick={closeMenus}>CONTACT</a>
+        <a
+          href="/Christian_Franco_Resume.pdf"
+          target="_blank"
+          rel="noreferrer"
+          onClick={closeMenus}
+        >
+          RESUME
+        </a>
 
         {/* Connect Dropdown */}
         <div className="connect-menu" ref={connectRef}>

@@ -8,13 +8,22 @@ function About() {
         {/* Quick Info */}
         <div className="about-info">
           <p>
-            <span>NICKNAMES</span>
-            Chris/Franco
+            <span>ROLE</span>
+            Software Developer
           </p>
 
           <p>
-            <span>ROLE</span>
-            Software Developer
+            <span>EDUCATION</span>
+            B.S. Computer Science
+            <br />
+            Kean University
+            <br />
+            Summa Cum Laude
+          </p>
+
+          <p>
+            <span>LOCATION</span>
+            New Jersey
           </p>
 
           <p>

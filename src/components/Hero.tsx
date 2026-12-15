@@ -30,6 +30,15 @@ function Hero() {
               VIEW PROJECTS
             </a>
 
+            <a
+              href="/Christian_Franco_Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="retro-button"
+            >
+              RESUME
+            </a>
+
             <a href="#contact" className="retro-button">
               CONTACT ME
             </a>

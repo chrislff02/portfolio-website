@@ -511,26 +511,8 @@ section {
   opacity: 0.85;
 }
 
-/* Mobile Responsive Styles */
-@media (max-width: 768px) {
-  /* Projects */
-  .projects {
-    padding: 80px 8%;
-  }
-
-  .projects-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .project-card {
-    padding: 24px;
-  }
-
-  .project-card h2 {
-    font-size: 1.7rem;
-  }
-
-  /* Navbar: links collapse into a dropdown menu */
+/* Navbar: collapse links into a [MENU] dropdown on tablets and phones */
+@media (max-width: 1024px) {
   .navbar {
     padding: 16px 6%;
   }
@@ -590,6 +572,26 @@ section {
     padding-left: 10%;
 
     font-size: 1.2rem;
+  }
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+  /* Projects */
+  .projects {
+    padding: 80px 8%;
+  }
+
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-card {
+    padding: 24px;
+  }
+
+  .project-card h2 {
+    font-size: 1.7rem;
   }
 
   /* Hero name wraps cleanly on small screens */
