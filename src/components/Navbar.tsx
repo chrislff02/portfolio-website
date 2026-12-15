@@ -3,9 +3,16 @@ import { useEffect, useRef, useState } from "react";
 function Navbar() {
   const [showNavbar, setShowNavbar] = useState(true);
   const [connectOpen, setConnectOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const lastScrollY = useRef(0);
   const connectRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  const closeMenus = () => {
+    setMenuOpen(false);
+    setConnectOpen(false);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,6 +27,7 @@ function Navbar() {
       else if (currentScrollY > lastScrollY.current) {
         setShowNavbar(false);
         setConnectOpen(false);
+        setMenuOpen(false);
       }
 
       // Show navbar again while scrolling up
@@ -46,11 +54,17 @@ function Navbar() {
       ) {
         setConnectOpen(false);
       }
+
+      // Close the mobile menu when tapping outside the navbar
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
     };
 
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setConnectOpen(false);
+        setMenuOpen(false);
       }
     };
 
@@ -65,17 +79,29 @@ function Navbar() {
 
   return (
     <nav
+      ref={navRef}
       className={`navbar ${showNavbar ? "navbar-visible" : "navbar-hidden"}`}
     >
       {/* Logo */}
       <div className="logo">CLFF_</div>
 
+      {/* Mobile Menu Toggle (only visible on small screens) */}
+      <button
+        type="button"
+        className="menu-toggle"
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-expanded={menuOpen}
+        aria-controls="nav-links"
+      >
+        {menuOpen ? "[CLOSE]" : "[MENU]"}
+      </button>
+
       {/* Navigation Links */}
-      <div className="nav-links">
-        <a href="#about">ABOUT</a>
-        <a href="#projects">PROJECTS</a>
-        <a href="#skills">SKILLS</a>
-        <a href="#contact">CONTACT</a>
+      <div id="nav-links" className={`nav-links ${menuOpen ? "nav-links-open" : ""}`}>
+        <a href="#about" onClick={closeMenus}>ABOUT</a>
+        <a href="#projects" onClick={closeMenus}>PROJECTS</a>
+        <a href="#skills" onClick={closeMenus}>SKILLS</a>
+        <a href="#contact" onClick={closeMenus}>CONTACT</a>
 
         {/* Connect Dropdown */}
         <div className="connect-menu" ref={connectRef}>

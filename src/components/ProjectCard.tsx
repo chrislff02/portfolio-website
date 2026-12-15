@@ -17,6 +17,23 @@ type ProjectCardProps = {
   githubUrl: string;
 };
 
+// Lets long names like PREMIER_LEAGUE_PREDICTOR.PY wrap after an underscore
+// instead of in the middle of a word on small screens
+function breakableTitle(title: string) {
+  const parts = title.split("_");
+
+  return parts.map((part, index) => (
+    <span key={index}>
+      {part}
+      {index < parts.length - 1 && (
+        <>
+          _<wbr />
+        </>
+      )}
+    </span>
+  ));
+}
+
 function ProjectCard({
   number,
   title,
@@ -56,7 +73,7 @@ function ProjectCard({
         <p className="project-number">[{number}]</p>
 
         {/* Project Information */}
-        <h2>{title}</h2>
+        <h2>{breakableTitle(title)}</h2>
 
         <p className="project-tech">{technologies}</p>
 
@@ -125,7 +142,9 @@ function ProjectCard({
 
             {/* Modal Content */}
             <div className="project-modal-content">
-              <h2 id={`project-modal-title-${number}`}>{title}</h2>
+              <h2 id={`project-modal-title-${number}`}>
+                {breakableTitle(title)}
+              </h2>
 
               <p className="project-modal-tech">{technologies}</p>
 

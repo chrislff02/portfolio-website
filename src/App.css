@@ -49,6 +49,27 @@ section {
   gap: 30px;
 }
 
+/* Mobile menu toggle: hidden on desktop */
+.menu-toggle {
+  display: none;
+
+  border: none;
+  padding: 0;
+
+  background-color: transparent;
+  color: #45f59a;
+
+  font-family: inherit;
+  font-size: 1.4rem;
+
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  background-color: #45f59a;
+  color: #101310;
+}
+
 .nav-links a {
   font-size: 1.4rem;
 }
@@ -292,7 +313,8 @@ section {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  /* minmax(0, 1fr) lets columns shrink below their content's width */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
   gap: 30px;
 
@@ -324,6 +346,9 @@ section {
 
 .project-card h2 {
   font-size: 2rem;
+
+  /* Long names like PREMIER_LEAGUE_PREDICTOR.PY have no spaces, so allow breaks */
+  overflow-wrap: anywhere;
 
   margin-bottom: 10px;
 }
@@ -438,6 +463,8 @@ section {
 }
 
 .project-modal-content h2 {
+  overflow-wrap: anywhere;
+
   margin-top: 0;
   margin-bottom: 8px;
 
@@ -492,51 +519,88 @@ section {
   }
 
   .projects-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .project-card {
-    width: 94%;
-
-    margin: 0 auto;
+    padding: 24px;
   }
 
-  /* Navbar */
-  .navbar {
-    padding: 16px 5%;
+  .project-card h2 {
+    font-size: 1.7rem;
+  }
 
-    gap: 12px;
+  /* Navbar: links collapse into a dropdown menu */
+  .navbar {
+    padding: 16px 6%;
   }
 
   .logo {
-    font-size: 1.4rem;
+    font-size: 1.6rem;
+  }
+
+  .menu-toggle {
+    display: block;
   }
 
   .nav-links {
-    display: flex;
+    display: none;
 
-    gap: 10px;
-
-    white-space: nowrap;
-  }
-
-  .nav-links a {
-    font-size: 0.9rem;
-  }
-
-  /* Connect Dropdown */
-  .connect-button {
-    font-size: 0.9rem;
-  }
-
-  .connect-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
     right: 0;
 
-    min-width: 140px;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 0;
+
+    border-bottom: 2px solid #45f59a;
+
+    background-color: #101310;
+  }
+
+  .nav-links.nav-links-open {
+    display: flex;
+  }
+
+  .nav-links a,
+  .connect-button {
+    display: block;
+    width: 100%;
+
+    padding: 14px 6%;
+
+    font-size: 1.4rem;
+    text-align: left;
+  }
+
+  /* Connect links show inline inside the mobile menu */
+  .connect-dropdown {
+    position: static;
+
+    min-width: 0;
+
+    border: none;
+    border-top: 1px solid rgba(69, 245, 154, 0.3);
   }
 
   .connect-dropdown a {
-    font-size: 0.9rem;
+    padding-left: 10%;
+
+    font-size: 1.2rem;
+  }
+
+  /* Hero name wraps cleanly on small screens */
+  .hero-name {
+    font-size: clamp(2.4rem, 11vw, 3.5rem);
+
+    overflow-wrap: anywhere;
+  }
+
+  .hero-buttons {
+    flex-wrap: wrap;
   }
 
   /* Hero */
