@@ -21,7 +21,9 @@ function Hero() {
           <h2 className="hero-title">SOFTWARE DEVELOPER</h2>
 
           <p className="hero-description">
-            Builder of practical applications and software projects
+            I build full-stack web apps and machine learning tools with React,
+            TypeScript, Python & PostgreSQL. Open to software engineering and
+            data roles in the NJ / NYC area or remote.
           </p>
 
           {/* Hero Buttons */}
