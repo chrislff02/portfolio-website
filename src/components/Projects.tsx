@@ -15,11 +15,11 @@ function Projects() {
         <ProjectCard
           number="01"
           title="MUSICMATCH.EXE"
-          technologies="React / TypeScript / Node.js / Express / PostgreSQL / Python"
-          description="Full-stack music recommendation engine based on ratings, preferences & collaborative filtering."
+          technologies="React / TypeScript / Node.js / Express / PostgreSQL / Prisma / Python"
+          description="Full-stack music recommendation engine that combines content-based similarity & collaborative filtering over the Free Music Archive dataset."
           moreInfo={{
             overview:
-              "MusicMatch is a full-stack music recommendation engine built with React, Node.js, PostgreSQL & Python. It provides personalized music recommendations based on user ratings, taste preferences, favorite artists/genres, content similarity & collaborative filtering.",
+              "MusicMatch is a full-stack music recommendation engine built with React, Node.js, PostgreSQL & Python. It provides personalized music recommendations based on user ratings, taste preferences, favorite artists/genres, content similarity & collaborative filtering over the Free Music Archive dataset. It includes bcrypt password hashing, JWT auth middleware, search, genre filtering & persistent 1–5 star ratings on a relational schema of users, artists, genres & songs.",
 
             challenges: [
               "Working within free-tier database hosting limits while making sure the deployed application remained usable over time",
@@ -40,11 +40,11 @@ function Projects() {
         <ProjectCard
           number="02"
           title="PREMIER_LEAGUE_PREDICTOR.PY"
-          technologies="Python / Pandas / Machine Learning"
-          description="Machine learning project that uses historical football data to predict Premier League match outcomes."
+          technologies="Python / Pandas / scikit-learn"
+          description="Random Forest model that predicts Premier League win/draw/loss outcomes with 46.3% accuracy, 3.7 points above a home-win baseline."
           moreInfo={{
             overview:
-              "The Premier League Predictor is a machine learning project that uses historical match data to predict football match outcomes. Previous seasons are used to train the model before evaluating its predictions against unseen match data.",
+              "The Premier League Predictor is a machine learning project that uses historical match statistics & engineered team-form features to predict football match outcomes. A Random Forest classifier is trained on previous seasons, then evaluated on an unseen season, reaching 46.3% accuracy on 3-way win/draw/loss outcomes, a 3.7-point lift over always predicting a home win. Results are analyzed with confusion matrices & feature importance.",
 
             challenges: [
               "Organizing historical match data into consistent training & testing datasets",
@@ -63,11 +63,11 @@ function Projects() {
         <ProjectCard
           number="03"
           title="NETSCOPE.EXE"
-          technologies="Python / FastAPI / Scapy / React / TypeScript"
-          description="Network traffic analyzer for capturing, parsing, visualizing packet activity & protocol statistics."
+          technologies="Python / FastAPI / Scapy / WebSockets / React / TypeScript"
+          description="Real-time network traffic analyzer that captures live packets & PCAP files and streams results to a web dashboard over WebSockets."
           moreInfo={{
             overview:
-              "NetScope is a network traffic analyzer that captures and analyzes packet data, then presents traffic statistics through a React and TypeScript dashboard. It supports live packet capture as well as saved PCAP data, with protocol breakdowns, traffic history, packet inspection & network activity summaries.",
+              "NetScope is a network traffic analyzer that captures and analyzes packet data, then presents traffic statistics through a React and TypeScript dashboard. It supports live packet capture as well as saved PCAP data, with protocol breakdowns, traffic history, packet inspection & network activity summaries. Results stream to the dashboard over WebSockets, and the backend is covered by 87 passing automated tests.",
 
             challenges: [
               "Handling packet capture permissions on macOS & working with BPF device restrictions",
@@ -75,6 +75,7 @@ function Projects() {
               "Connecting the Python/FastAPI backend with the React & TypeScript frontend",
               "Designing packet filtering, searching, pagination & packet detail views for the Packet Explorer",
               "Supporting both live capture data & saved PCAP data while keeping dashboard statistics consistent",
+              "Bounding the live stream with a 500-packet queue that rejects overflow, validated under a 2,000-record load test",
             ],
 
             learned:
@@ -87,11 +88,11 @@ function Projects() {
         <ProjectCard
           number="04"
           title="JOB_APPLICATION_TRACKER.WEB"
-          technologies="React / TypeScript / Node.js / Express / PostgreSQL"
-          description="Full-stack application for organizing job applications, tracking progress, interviews & application analytics."
+          technologies="React / TypeScript / Node.js / Express / PostgreSQL / Prisma"
+          description="Full-stack job tracker with a drag-and-drop Kanban board & analytics for response rate, interview conversion & average response time."
           moreInfo={{
             overview:
-              "The Job Application Tracker is a full-stack web application designed to help users organize & manage their job search. Users can create, edit & track applications across different stages while also viewing interview details, application history & dashboard analytics.",
+              "The Job Application Tracker is a full-stack web application designed to help users organize & manage their job search. Users can create, edit & track applications across different stages on a drag-and-drop Kanban board, with search, filtering & pagination through a REST API. An analytics view shows response rate, interview conversion & average response time, and each user's data is kept isolated behind JWT authentication.",
 
             challenges: [
               "Designing a database structure for users, job applications, interviews, statuses & related application data",
@@ -162,7 +163,7 @@ function Projects() {
             {/* Personal Finance Dashboard */}
             <ProjectCard
               number="07"
-              title="PERSONAL-FINANCE-DASHBOARD.APP"
+              title="PERSONAL_FINANCE_DASHBOARD.APP"
               technologies="TypeScript / Python / CSS / JavaScript / HTML"
               description="Full-stack finance dashboard for tracking transactions, spending & financial trends."
               moreInfo={{
