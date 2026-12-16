@@ -338,6 +338,32 @@ section {
   transform: translateY(-5px);
 }
 
+/* Project Screenshots */
+.project-image {
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 16 / 10;
+
+  object-fit: cover;
+  object-position: top left;
+
+  border: 1px solid rgba(69, 245, 154, 0.35);
+
+  margin-bottom: 20px;
+}
+
+.project-modal-image {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  border: 1px solid rgba(69, 245, 154, 0.35);
+
+  margin-bottom: 35px;
+}
+
 .project-number {
   opacity: 0.55;
 

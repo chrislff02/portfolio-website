@@ -1,6 +1,13 @@
 import { useState } from "react";
 import ProjectCard from "./ProjectCard";
 
+// Project screenshots
+import musicMatchImage from "../assets/projects/musicmatch.webp";
+import netScopeImage from "../assets/projects/netscope.webp";
+import algorithmVisualizerImage from "../assets/projects/algorithm-visualizer.webp";
+import flappyBirdImage from "../assets/projects/flappy-bird-ai.webp";
+import financeDashboardImage from "../assets/projects/personal-finance-dashboard.webp";
+
 function Projects() {
   const [showMoreProjects, setShowMoreProjects] = useState(false);
 
@@ -32,36 +39,15 @@ function Projects() {
             learned:
               "Built a full-stack recommendation system that connects user accounts, persistent database data, backend APIs & machine learning logic. I strengthened my understanding of recommendation systems, collaborative filtering, content similarity, React, TypeScript, Node.js, PostgreSQL & Python.",
           }}
+          image={musicMatchImage}
+          imageAlt="MusicMatch recommendations page showing match percentages for suggested songs"
           viewProject="https://musicmatch-eight.vercel.app/"
           githubUrl="https://github.com/chrislff02/music-recommendation-engine"
         />
 
-        {/* Premier League Predictor */}
-        <ProjectCard
-          number="02"
-          title="PREMIER_LEAGUE_PREDICTOR.PY"
-          technologies="Python / Pandas / scikit-learn"
-          description="Random Forest model that predicts Premier League win/draw/loss outcomes with 46.3% accuracy, 3.7 points above a home-win baseline."
-          moreInfo={{
-            overview:
-              "The Premier League Predictor is a machine learning project that uses historical match statistics & engineered team-form features to predict football match outcomes. A Random Forest classifier is trained on previous seasons, then evaluated on an unseen season, reaching 46.3% accuracy on 3-way win/draw/loss outcomes, a 3.7-point lift over always predicting a home win. Results are analyzed with confusion matrices & feature importance.",
-
-            challenges: [
-              "Organizing historical match data into consistent training & testing datasets",
-              "Preventing test-season information from leaking into the training data",
-              "Keeping feature columns consistent between training & prediction",
-              "Evaluating the model on unseen data rather than data it had already learned from",
-            ],
-
-            learned:
-              "Helped me better understand machine learning workflow, including preparing data, selecting features, training a model, evaluating predictions & interpreting feature importance. It also showed me how important proper train & test separation is when evaluating a model.",
-          }}
-          githubUrl="https://github.com/chrislff02/Premier-League-Predictor"
-        />
-
         {/* NetScope */}
         <ProjectCard
-          number="03"
+          number="02"
           title="NETSCOPE.EXE"
           technologies="Python / FastAPI / Scapy / WebSockets / React / TypeScript"
           description="Real-time network traffic analyzer that captures live packets & PCAP files and streams results to a web dashboard over WebSockets."
@@ -81,7 +67,32 @@ function Projects() {
             learned:
               "Built a full-stack network analysis application that connects low-level packet capture with a modern web interface. I strengthened my understanding of networking protocols, packet parsing, FastAPI, Scapy, React, TypeScript, API integration & presenting network data in a clear and usable way.",
           }}
+          image={netScopeImage}
+          imageAlt="NetScope dashboard with network traffic chart, protocol distribution and recent packets"
           githubUrl="https://github.com/chrislff02/NetScope"
+        />
+
+        {/* Premier League Predictor */}
+        <ProjectCard
+          number="03"
+          title="PREMIER_LEAGUE_PREDICTOR.PY"
+          technologies="Python / Pandas / scikit-learn"
+          description="Random Forest model that predicts Premier League win/draw/loss outcomes with 46.3% accuracy, 3.7 points above a home-win baseline."
+          moreInfo={{
+            overview:
+              "The Premier League Predictor is a machine learning project that uses historical match statistics & engineered team-form features to predict football match outcomes. A Random Forest classifier is trained on previous seasons, then evaluated on an unseen season, reaching 46.3% accuracy on 3-way win/draw/loss outcomes, a 3.7-point lift over always predicting a home win. Results are analyzed with confusion matrices & feature importance.",
+
+            challenges: [
+              "Organizing historical match data into consistent training & testing datasets",
+              "Preventing test-season information from leaking into the training data",
+              "Keeping feature columns consistent between training & prediction",
+              "Evaluating the model on unseen data rather than data it had already learned from",
+            ],
+
+            learned:
+              "Helped me better understand machine learning workflow, including preparing data, selecting features, training a model, evaluating predictions & interpreting feature importance. It also showed me how important proper train & test separation is when evaluating a model.",
+          }}
+          githubUrl="https://github.com/chrislff02/Premier-League-Predictor"
         />
 
         {/* Job Application Tracker */}
@@ -132,6 +143,8 @@ function Projects() {
                 learned:
                   "Reinforced my understanding of how sorting algorithms work internally rather than only focusing on their final output. It also gave me more experience with asynchronous JavaScript, React state management & turning algorithm operations into visual feedback.",
               }}
+              image={algorithmVisualizerImage}
+              imageAlt="Algorithm Visualizer running Quick Sort, with compared and pivot bars highlighted"
               viewProject="https://algorithm-visualizer-one-gamma.vercel.app/"
               githubUrl="https://github.com/chrislff02/algorithm-visualizer"
             />
@@ -156,6 +169,8 @@ function Projects() {
                 learned:
                   "Practical experience with neural networks & evolutionary algorithms. It helped me understand how an AI agent can improve through selection & mutation instead of relying entirely on explicitly programmed decisions.",
               }}
+              image={flappyBirdImage}
+              imageAlt="Flappy Bird AI training a population of birds with NEAT"
               viewProject="https://flappy-bird-ai-seven.vercel.app/"
               githubUrl="https://github.com/chrislff02/flappy-bird-ai"
             />
@@ -180,6 +195,8 @@ function Projects() {
                 learned:
                   "More experience building an application across both the frontend & backend. I learned more about designing APIs, handling application data, connecting different technologies together & presenting raw data in a useful way.",
               }}
+              image={financeDashboardImage}
+              imageAlt="Personal Finance Dashboard showing income, expenses and a monthly spending chart"
               viewProject="https://personal-finance-dashboard-iota-six.vercel.app/"
               githubUrl="https://github.com/chrislff02/personal-finance-dashboard"
             />

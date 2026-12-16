@@ -15,6 +15,8 @@ type ProjectCardProps = {
   moreInfo?: MoreInfo;
   viewProject?: string;
   githubUrl: string;
+  image?: string;
+  imageAlt?: string;
 };
 
 // Lets long names like PREMIER_LEAGUE_PREDICTOR.PY wrap after an underscore
@@ -42,6 +44,8 @@ function ProjectCard({
   moreInfo,
   viewProject,
   githubUrl,
+  image,
+  imageAlt,
 }: ProjectCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -69,6 +73,16 @@ function ProjectCard({
   return (
     <>
       <div className="project-card">
+        {/* Project Screenshot (optional) */}
+        {image && (
+          <img
+            className="project-image"
+            src={image}
+            alt={imageAlt ?? `${title} screenshot`}
+            loading="lazy"
+          />
+        )}
+
         {/* Project Number */}
         <p className="project-number">[{number}]</p>
 
@@ -147,6 +161,14 @@ function ProjectCard({
               </h2>
 
               <p className="project-modal-tech">{technologies}</p>
+
+              {image && (
+                <img
+                  className="project-modal-image"
+                  src={image}
+                  alt={imageAlt ?? `${title} screenshot`}
+                />
+              )}
 
               <div className="project-modal-section">
                 <h3>OVERVIEW</h3>
