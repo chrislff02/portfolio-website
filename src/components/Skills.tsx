@@ -9,13 +9,13 @@ function Skills() {
         <h2>LANGUAGES</h2>
 
         <div className="skills-list">
-          <span>C</span>
-          <span>Java</span>
           <span>Python</span>
-          <span>JavaScript</span>
+          <span>Java</span>
           <span>TypeScript</span>
-          <span>PHP</span>
+          <span>JavaScript</span>
           <span>SQL</span>
+          <span>C</span>
+          <span>Kotlin</span>
         </div>
       </div>
 
@@ -28,10 +28,11 @@ function Skills() {
           <span>Node.js</span>
           <span>Express</span>
           <span>FastAPI</span>
-          <span>Bootstrap</span>
-          <span>PyTorch</span>
+          <span>Prisma</span>
+          <span>WebSockets</span>
           <span>Pandas</span>
-          <span>Scikit-learn</span>
+          <span>scikit-learn</span>
+          <span>Plotly</span>
           <span>Scapy</span>
         </div>
       </div>
@@ -42,6 +43,7 @@ function Skills() {
 
         <div className="skills-list">
           <span>PostgreSQL</span>
+          <span>MySQL</span>
           <span>SQLite</span>
         </div>
       </div>
@@ -53,9 +55,12 @@ function Skills() {
         <div className="skills-list">
           <span>Git</span>
           <span>GitHub</span>
+          <span>Linux</span>
+          <span>Bash</span>
           <span>VS Code</span>
           <span>Vite</span>
-          <span>Eclipse</span>
+          <span>Vercel</span>
+          <span>Railway</span>
           <span>Android Studio</span>
         </div>
       </div>
@@ -65,13 +70,12 @@ function Skills() {
         <h2>CONCEPTS</h2>
 
         <div className="skills-list">
-          <span>OOP</span>
-          <span>Data Structures</span>
-          <span>Algorithms</span>
           <span>REST APIs</span>
-          <span>API Integration</span>
           <span>JWT Authentication</span>
+          <span>Automated Testing</span>
           <span>Machine Learning</span>
+          <span>Recommendation Systems</span>
+          <span>Data Analysis</span>
           <span>Networking</span>
           <span>Packet Analysis</span>
         </div>
