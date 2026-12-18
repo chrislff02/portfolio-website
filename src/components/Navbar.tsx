@@ -136,7 +136,7 @@ function Navbar() {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/christian-leonard-franco-fernandez-a68684348"
+                href="https://www.linkedin.com/in/christianlfrancofernandez/"
                 target="_blank"
                 rel="noreferrer"
               >
